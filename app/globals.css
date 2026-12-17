@@ -7,13 +7,15 @@
   --color-gold: #B8A47E;
   --color-gold-hover: #9E8B65;
 
-  --font-sans: var(--font-inter), var(--font-noto-sans), sans-serif;
-  --font-serif: var(--font-noto-serif), serif;
+  /* 既存の プライバシーポリシー・ホワイトペーパー も、HPと同じ書体で表示する（書体の定義は site.css） */
+  --font-sans: var(--f-body);
+  --font-serif: var(--f-head);
 }
 
 @layer base {
   body {
-    background-color: #FFFFFF;
+    margin: 0;
+    background-color: #F2F2F2;
     color: #111827;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

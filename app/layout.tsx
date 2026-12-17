@@ -1,40 +1,32 @@
 import type { Metadata } from 'next';
-import { Inter, Noto_Sans_JP, Noto_Serif_JP } from 'next/font/google';
+// 書体はパッケージから読み込む（閲覧時に外部の書体サーバーへ接続しない）
+import '@fontsource/biz-udpgothic/400.css';
+import '@fontsource/biz-udpgothic/700.css';
+import '@fontsource/zen-kaku-gothic-new/500.css';
+import '@fontsource/zen-kaku-gothic-new/700.css';
 import './globals.css';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-
-// Typography Configuration
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const notoSans = Noto_Sans_JP({ 
-  subsets: ['latin'], 
-  weight: ['300', '400', '500', '700'],
-  variable: '--font-noto-sans' 
-});
-const notoSerif = Noto_Serif_JP({ 
-  weight: ['400', '700'], 
-  subsets: ['latin'],
-  variable: '--font-noto-serif' 
-});
+import './site.css';
+import './hero.css';
+import SiteHeader from '@/components/site/SiteHeader';
+import SiteFooter from '@/components/site/SiteFooter';
 
 export const metadata: Metadata = {
-  title: '【既存電子カルテ対応】クリニックの業務自動化・医療DXシステム | SystemBook Medical',
-  description: '神戸大学医学部生が開発する医療DXソリューション。今の電子カルテはそのままに、予約・問診・FAXなどの事務作業をAIとn8nで自動化します。3省庁2ガイドライン完全準拠。サーバーレス構成により導入費用は他社平均の2/3。AI即時見積もりをご用意しています。',
+  metadataBase: new URL('https://ai.systembook-medical.com'),
+  title: {
+    default: '現場を測ってから作る業務システムと効率化支援｜田崎 健斗',
+    template: '%s｜田崎 健斗',
+  },
+  description:
+    '今の業務を1日分測ってから、必要なものだけを作ります。介護施設には連絡と記録のシステムを、企業には事務作業の自動化を社内で進めるための支援を提供しています。',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ja" className={`${inter.variable} ${notoSans.variable} ${notoSerif.variable} scroll-smooth`}>
-      <body className="min-h-screen flex flex-col pt-20">
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
+    <html lang="ja">
+      <body>
+        <SiteHeader />
+        <main>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

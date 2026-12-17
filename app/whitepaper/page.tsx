@@ -374,7 +374,7 @@ export default function WhitepaperPage() {
               <p className="mb-8 text-platinum/90 leading-relaxed max-w-2xl mx-auto">
                 詳細な「ガイドライン準拠回答集」および「設定エビデンス集」は別途提供いたします <span className="text-gray-500 text-xs">[cite: 446]</span>。
               </p>
-              <a href="/#contact" className="inline-flex items-center justify-center px-8 py-4 bg-gold hover:bg-gold-hover text-white font-bold rounded-sm transition-colors shadow-lg shadow-gold/20 group">
+              <a href="/contact" className="inline-flex items-center justify-center px-8 py-4 bg-gold hover:bg-gold-hover text-white font-bold rounded-sm transition-colors shadow-lg shadow-gold/20 group">
                 導入・詳細資料について問い合わせる
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </a>
