@@ -5,10 +5,11 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 
 // お問い合わせページの2つのフォーム（無料測定のお申し込み／Zoomでのご相談）。
 // 送信先は app/api/inquiry/route.ts。
-type State = 'idle' | 'sending' | 'done' | 'error';
+type State = 'idle' | 'sending' | 'done' | 'invalid' | 'error';
 
 export default function InquiryForm({ form }: { form: 'measure' | 'zoom' }) {
   const [state, setState] = useState<State>('idle');
+  const [note, setNote] = useState(''); // 入力の直しをお願いするときの文（送信先から返る）
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,6 +22,12 @@ export default function InquiryForm({ form }: { form: 'measure' | 'zoom' }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, form }),
       });
+      if (res.status === 400) {
+        const body = await res.json().catch(() => null);
+        setNote(typeof body?.error === 'string' ? body.error : '入力内容を確かめてください。');
+        setState('invalid');
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       el.reset();
       setState('done');
@@ -42,6 +49,7 @@ export default function InquiryForm({ form }: { form: 'measure' | 'zoom' }) {
       <p className="hp-status" role="status" aria-live="polite">
         {state === 'sending' && '送信しています。'}
         {state === 'done' && '送信しました。メールでお返事します。'}
+        {state === 'invalid' && note}
         {state === 'error' && (
           <>
             送信できませんでした。お手数ですが{' '}

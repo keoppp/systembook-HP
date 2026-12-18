@@ -33,10 +33,23 @@ export async function POST(req: Request) {
     const date2 = line(body.date2);
     const message = typeof body.message === 'string' ? body.message.trim().slice(0, 4000) : '';
 
+    // 足りない欄を、欄の名前で伝える（値そのものは記録しない）
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    const missing = form === 'measure' ? !org || !name || !emailOk : !org || !emailOk || !date1;
-    if (missing) {
-      return NextResponse.json({ error: '必須の欄を入力してください。' }, { status: 400 });
+    const lacking: string[] = [];
+    if (!org) lacking.push('施設名・会社名');
+    if (form === 'measure' && !name) lacking.push('お名前');
+    if (!email) lacking.push('メールアドレス');
+    if (form === 'zoom' && !date1) lacking.push('第1希望の日時');
+    if (lacking.length) {
+      console.warn(`[inquiry] 400 form=${form} 未入力=${lacking.join(',')}`);
+      return NextResponse.json({ error: `${lacking.join('、')}を入力してください。` }, { status: 400 });
+    }
+    if (!emailOk) {
+      console.warn(`[inquiry] 400 form=${form} メールアドレスの形が合わない`);
+      return NextResponse.json(
+        { error: 'メールアドレスの形を確かめてください（例：name@example.com）。' },
+        { status: 400 },
+      );
     }
 
     const subject = form === 'measure' ? `[無料測定のお申し込み] ${org}` : `[Zoomでのご相談] ${org}`;
@@ -81,6 +94,7 @@ export async function POST(req: Request) {
       text,
     });
 
+    console.log(`[inquiry] sent form=${form}`);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error('[inquiry] error:', error);
