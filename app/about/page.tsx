@@ -218,32 +218,6 @@ function WaySection() {
   );
 }
 
-function NotsSection() {
-  return (
-    <section data-section="nots" className="x-card">
-      <h2 className="x-h2">やらないこと</h2>
-      <ul className="x-ul-4">
-        <li className="x-li-16">
-          <span aria-hidden="true" className="x-span-24" />
-          <span>こちらから電話をかけること</span>
-        </li>
-        <li className="x-li-16">
-          <span aria-hidden="true" className="x-span-24" />
-          <span>AIや高額な機器を先に売ること</span>
-        </li>
-        <li className="x-li-16">
-          <span aria-hidden="true" className="x-span-24" />
-          <span>今お使いのソフトを入れ替えること</span>
-        </li>
-        <li className="x-li-16">
-          <span aria-hidden="true" className="x-span-24" />
-          <span>お預かりした情報を見本や資料に使うこと</span>
-        </li>
-      </ul>
-    </section>
-  );
-}
-
 function ContactSection() {
   return (
     <section data-section="contact" className="x-section-6">
@@ -270,7 +244,6 @@ export default function AboutPage() {
       <ProfileSection />
       <WorksSection />
       <WaySection />
-      <NotsSection />
       <ContactSection />
     </div>
   );
